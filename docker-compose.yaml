@@ -80,3 +80,20 @@ services:
         ipv4_address: 192.168.20.4
     environment:
       - AMS_NETID=16.16.16.16.1.1
+
+  ads-client:
+    image: ads-client
+    container_name: ads-client
+    hostname: ads-client
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    privileged: true
+    volumes:
+      - /dev/hugepages:/dev/hugepages:rw
+    networks:
+      container-network:
+        ipv4_address: 192.168.20.5
+    environment:
+      - PCI_DEVICES=NONE
+      - AMS_NETID=17.17.17.17.1.1

@@ -16,6 +16,10 @@ build-image:
 	@echo "Building Docker image: $(IMAGE)"
 	docker build --no-cache --secret id=apt,src=$(APT_AUTH_CONF) --network host -t $(IMAGE) -f $(DOCKERFILE) $(BUILD_CONTEXT)
 
+build-ads-client-image:
+	@echo "Building Docker image: ads-client"
+	docker build --no-cache --secret id=apt,src=$(APT_AUTH_CONF) --network host -t ads-client -f ads-client/Dockerfile ads-client
+
 push-image:
 	@echo "Pushing Docker image: $(IMAGE)"
 	docker push $(IMAGE)
