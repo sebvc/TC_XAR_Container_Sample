@@ -23,6 +23,7 @@ RUN --mount=type=secret,id=apt \
     apt-get -o "Dir::Etc::netrc=/run/secrets/apt" update \
     && apt-get -o "Dir::Etc::netrc=/run/secrets/apt" install --yes \
     tc31-xar-um \
+    tf5000-nc-ptp-xar \
     adstool \
     && rm -rf /var/lib/apt/lists/*
 

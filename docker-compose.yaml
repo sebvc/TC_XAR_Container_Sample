@@ -64,3 +64,19 @@ services:
     environment:
       #- PCI_DEVICES=NONE
       - AMS_NETID=15.15.15.15.1.1
+     
+  tc31-axes:
+    image: tc31-xar-base:latest
+    container_name: tc31-axes
+    hostname: tc31-axes
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    privileged: true
+    volumes:
+      - /dev/hugepages:/dev/hugepages:rw
+    networks:
+      container-network:
+        ipv4_address: 192.168.20.4
+    environment:
+      - AMS_NETID=16.16.16.16.1.1
