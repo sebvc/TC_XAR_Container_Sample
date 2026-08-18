@@ -1,0 +1,15 @@
+# Ignore created Boot folder on Host for Docker Containers:
+persistent-data/*/Boot/*
+!**/.keep
+
+
+### If you want to automatically ignore all data in Persistent folders but keep any  
+### **/Boot/ that has a .keep file then you need to recursively do the following:
+# persistent-data/*
+# !persistent-data
+# persistent-data/*/*
+# !persistent-data/*
+# persistent-data/*/Boot/*
+# !persistent-data/*/Boot
+# !**/.keep
+### Or manually add the *.keep files to overide `persistent-data/*` in the .gitignore: 

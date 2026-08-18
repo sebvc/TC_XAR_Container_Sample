@@ -42,6 +42,8 @@ services:
     privileged: true
     volumes:
       - /dev/hugepages:/dev/hugepages:rw
+      - ./persistent-data/tc31-xar-base/Boot:/etc/TwinCAT/3.1/Boot
+      - /etc/TwinCAT/3.1/Target/License:/etc/TwinCAT/3.1/Target/License
     networks:
       container-network:
         ipv4_address: 192.168.20.3
@@ -75,6 +77,8 @@ services:
     privileged: true
     volumes:
       - /dev/hugepages:/dev/hugepages:rw
+      - ./persistent-data/tc31-axes/Boot:/etc/TwinCAT/3.1/Boot
+      - /etc/TwinCAT/3.1/Target/License:/etc/TwinCAT/3.1/Target/License
     networks:
       container-network:
         ipv4_address: 192.168.20.4
